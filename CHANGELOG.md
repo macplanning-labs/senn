@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First-run failure when `.env.example` was copied without editing: `JWT_SECRET_KEY` and `DB_PASSWORD` are now empty in the template, and `docker-compose.yml` stops immediately with an actionable message instead of crash-looping the backend/web containers.
 - README (EN/JA): a single onboarding route (`docker compose`) with a one-line `sed` that fills `DB_PASSWORD` / `JWT_SECRET_KEY`, plus first-use, stop, restart and reset instructions.
 
+## [0.3.4] - 2026-12-30
+
+### Security
+- **Dependencies**: third-party libraries used by the server, the web UI and the MCP server were updated to versions that fix known vulnerabilities. **Please update** if you use v0.3.3 or earlier.
+
+### Notes
+- No new features and no database changes.
+
+### Upgrading from v0.3.3
+1. **Back up** (`docker compose exec db pg_dump -U senn senn > backup.sql`).
+2. `git pull`, then `docker compose pull && docker compose up -d`. If you build from source, use `docker compose up -d --build` instead.
+3. If you use the MCP server, run `cd mcp-server && npm ci && npm run build` again.
+
 ## [0.3.3] - 2026-10-14
 
 ### Added
