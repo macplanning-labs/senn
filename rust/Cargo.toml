@@ -86,9 +86,6 @@ pulldown-cmark = "0.12"
 # Wiki の HTML 無害化(保存型 XSS 対策。許可リスト方式)
 ammonia = "4.2"
 
-# Excel
-rust_xlsxwriter = "0.80"
-
 # CSRF
 rand = "0.8"
 
@@ -104,5 +101,5 @@ regex = "1"
 reqwest = { version = "0.12", features = ["json"] }
 
 # OpenAPI/Swagger UI生成
-utoipa = { version = "5", features = ["axum_extras", "chrono"] }
-utoipa-swagger-ui = { version = "9", features = ["axum"] }
+utoipa = { version = "6", features = ["axum_extras", "chrono"] }
+utoipa-swagger-ui = { version = "10", features = ["axum"] }
