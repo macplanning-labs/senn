@@ -16,13 +16,20 @@ FROM rust:1.90-slim AS scryer
 
 ARG SCRYER_VERSION=0.10.0
 
-# libffi-sys が同梱 libffi を autotools でビルドするため make/autoconf/automake/libtool が必要
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    pkg-config libssl-dev make autoconf automake libtool && \
+ARG SCRYER_SHA256=71005b1fa8d6cadbfc90bfe0092ee07d0676a56b71d02b8c475d72b64c105623
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && \
     rm -rf /var/lib/apt/lists/*
 
+# SENN only runs local rule files, so the network, TLS and FFI features are left out.
+# scryer/Cargo.lock is the lock file of the release with bytes and serde_json moved to fixed versions.
+WORKDIR /scryer
+RUN curl -sSfLo /tmp/scryer.crate "https://static.crates.io/crates/scryer-prolog/scryer-prolog-${SCRYER_VERSION}.crate" && \
+    echo "${SCRYER_SHA256}  /tmp/scryer.crate" | sha256sum -c - && \
+    tar xzf /tmp/scryer.crate --strip-components=1 && rm /tmp/scryer.crate
+COPY scryer/Cargo.lock ./Cargo.lock
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
-    cargo install scryer-prolog --locked --version "${SCRYER_VERSION}" --root /opt/scryer && \
+    cargo install --path . --locked --no-default-features --features repl --root /opt/scryer && \
     strip /opt/scryer/bin/scryer-prolog
 
 FROM rust:1.90-slim AS builder

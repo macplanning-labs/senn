@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - **Dependencies**: third-party libraries used by the server, the web UI and the MCP server were updated to versions that fix known vulnerabilities. **Please update** if you use v0.3.3 or earlier.
+- **Docker images**: the web image now uses nginx 1.30 (was 1.27, no longer maintained), and the bundled rule engine is built without its unused network features.
 
 ### Notes
 - No new features and no database changes.
